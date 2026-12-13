@@ -1,0 +1,762 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <link rel="manifest" href="manifest.json">
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"
+    >
+
+    <meta name="theme-color" content="#f5efe3">
+
+    <meta name="description" content="LOST VALLEY — The Adventure by NADEEM & SONS">
+  <!-- LOST VALLEY APP ICON -->
+<link rel="icon" type="image/png" href="icon-192.png">
+
+<link rel="apple-touch-icon" href="icon-192.png">
+
+<link rel="manifest" href="manifest.json">
+
+    <title>LOST VALLEY — The Adventure</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        html, body {
+            margin: 0;
+            width: 100%;
+            min-height: 100%;
+            overflow-x: hidden;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        button {
+            cursor: pointer;
+            -webkit-tap-highlight-color: transparent;
+            font: inherit;
+        }
+
+        button:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        .screen {
+            display: none;
+        }
+
+        .screen.active {
+            display: flex;
+        }
+
+        #gameScreen {
+            flex-direction: column;
+        }
+
+        .game-canvas-wrapper {
+            width: 100%;
+            overflow: hidden;
+            position: relative;
+        }
+
+        #gameCanvas {
+            display: block;
+            width: 100%;
+            height: auto;
+            aspect-ratio: 16 / 9;
+            touch-action: none;
+        }
+
+        .game-controls {
+            touch-action: none;
+            user-select: none;
+            -webkit-user-select: none;
+        }
+
+        .control-btn,
+        .jump-btn {
+            touch-action: none;
+            user-select: none;
+            -webkit-user-select: none;
+        }
+
+        .item-list {
+            width: 100%;
+        }
+
+        .character-card,
+        .outfit-card,
+        .skill-card,
+        .mission-card,
+        .level-card {
+            min-width: 0;
+        }
+
+        .win-decoration,
+        .loss-decoration,
+        .modal-decoration,
+        .page-decoration {
+            text-align: center;
+        }
+
+        .victory-trophy {
+            font-size: clamp(48px, 12vw, 90px);
+            text-align: center;
+        }
+
+        .victory-stars {
+            text-align: center;
+            letter-spacing: 10px;
+        }
+
+        .victory-reward {
+            text-align: center;
+        }
+
+        .boss-victory-banner {
+            text-align: center;
+        }
+
+        .skill-status {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .game-status {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            width: 100%;
+        }
+
+        .character-preview,
+        .outfit-preview,
+        .skill-preview {
+            text-align: center;
+        }
+
+        .screen button {
+            max-width: 100%;
+        }
+    </style>
+</head>
+
+<body>
+
+<div id="app">
+
+    <!-- =================================
+         ENTRY SCREEN
+    ================================== -->
+
+    <section id="entryScreen" class="screen active">
+
+        <div class="entry-content">
+
+            <div class="brand-crown">♛</div>
+
+            <div class="brand-name">
+                Nᴀᴅᴇᴇᴍ & Sᴏɴs
+            </div>
+          <img
+  src="images/icon-512.png"
+    class="entry-app-logo"
+    alt="LOST VALLEY Logo"
+>
+
+            <div class="entry-logo">
+                LOST
+                <span>VALLEY</span>
+            </div>
+
+            <p class="entry-subtitle">
+                THE ADVENTURE
+            </p>
+
+            <div class="entry-decoration">
+                ✦ ✧ ✦
+            </div>
+
+            <button
+                id="enterBtn"
+                class="primary-btn"
+                type="button"
+            >
+                ENTER THE VALLEY
+            </button>
+
+            <p class="creator">
+                AN ADVENTURE BY NADEEM & SONS
+            </p>
+
+        </div>
+
+    </section>
+
+
+    <!-- =================================
+         HOME SCREEN
+    ================================== -->
+
+    <section id="homeScreen" class="screen">
+
+        <header class="home-header">
+
+            <div class="brand-crown">♛</div>
+
+            <div class="brand-name">
+                Nᴀᴅᴇᴇᴍ & Sᴏɴs
+            </div>
+
+        </header>
+
+        <div class="home-title-area">
+
+            <h1 class="game-title">LOST VALLEY</h1>
+
+            <p class="game-subtitle">The Adventure</p>
+
+            <div class="home-decoration">
+                ✧ THE JOURNEY BEGINS ✧
+            </div>
+
+        </div>
+
+        <div class="progress-card">
+
+            <p id="completedLabel">0 / 7 COMPLETED</p>
+
+            <div class="progress-track">
+                <div id="progressFill"></div>
+            </div>
+
+            <p id="currentLevelLabel">
+                CURRENT LEVEL: 1
+            </p>
+
+        </div>
+
+        <button
+            id="startBtn"
+            class="primary-btn start-btn"
+            type="button"
+        >
+            START ADVENTURE
+        </button>
+
+        <div class="home-menu">
+
+            <button type="button" data-screen="charactersScreen">
+                CHARACTERS
+            </button>
+
+            <button type="button" data-screen="shopScreen">
+                OUTFITS & SKILLS
+            </button>
+
+            <button type="button" data-screen="levelsScreen">
+                LEVELS
+            </button>
+
+            <button type="button" data-screen="coinsScreen">
+                COINS
+            </button>
+
+            <button type="button" data-screen="missionsScreen">
+                DAILY MISSIONS
+            </button>
+
+        </div>
+
+        <footer class="creator">
+            Created by NADEEM & SONS ♛
+        </footer>
+
+    </section>
+
+
+    <!-- =================================
+         GAME SCREEN
+    ================================== -->
+
+    <section id="gameScreen" class="screen">
+
+        <header class="game-header">
+
+            <button
+                id="pauseBtn"
+                class="pause-btn"
+                type="button"
+                aria-label="Pause game"
+            >
+                Ⅱ
+            </button>
+
+            <div class="level-info">
+
+                <h2 id="levelTitle">Green Valley</h2>
+
+                <p id="levelCounter">LEVEL 1 / 7</p>
+
+            </div>
+
+            <div
+                id="hearts"
+                class="hearts"
+                aria-label="3 hearts remaining"
+            >
+                ❤️❤️❤️
+            </div>
+
+        </header>
+
+        <div class="game-canvas-wrapper">
+
+            <canvas
+                id="gameCanvas"
+                width="960"
+                height="540"
+            ></canvas>
+
+        </div>
+
+        <div class="game-info">
+
+            <span id="gameCoinCount">🪙 0</span>
+
+            <span id="gameTimeLabel">MORNING</span>
+
+        </div>
+
+        <div class="skill-status">
+
+            <span id="tripleBoostStatus">
+                ⚡ TRIPLE BOOST
+            </span>
+
+            <span id="shieldStatus">
+                🛡️ SHIELD
+            </span>
+
+        </div>
+
+        <div class="game-controls">
+
+            <button
+                id="leftBtn"
+                class="control-btn"
+                type="button"
+                aria-label="Move left"
+            >
+                ◀
+            </button>
+
+            <button
+                id="rightBtn"
+                class="control-btn"
+                type="button"
+                aria-label="Move right"
+            >
+                ▶
+            </button>
+
+            <button
+                id="jumpBtn"
+                class="jump-btn"
+                type="button"
+                aria-label="Jump"
+            >
+                JUMP
+            </button>
+
+        </div>
+
+    </section>
+
+
+    <!-- =================================
+         PAUSE SCREEN
+    ================================== -->
+
+    <section id="pauseScreen" class="screen">
+
+        <div class="modal-decoration">♛</div>
+
+        <div class="modal-card">
+
+            <div class="page-decoration">
+                ✧ JOURNEY PAUSED ✧
+            </div>
+
+            <h2>PAUSED</h2>
+
+            <button
+                id="resumeBtn"
+                class="primary-btn"
+                type="button"
+            >
+                RESUME
+            </button>
+
+            <button
+                id="restartBtn"
+                class="secondary-btn"
+                type="button"
+            >
+                RESTART LEVEL
+            </button>
+
+            <button
+                id="quitBtn"
+                class="secondary-btn"
+                type="button"
+            >
+                HOME
+            </button>
+
+        </div>
+
+    </section>
+
+
+    <!-- =================================
+         LOSS SCREEN
+    ================================== -->
+
+    <section id="lossScreen" class="screen">
+
+        <div class="loss-decoration">
+            <div class="loss-crown">♛</div>
+            ✦
+            <span>VALLEY LOST</span>
+            ✦
+        </div>
+
+        <div class="modal-card">
+
+            <div class="loss-icon">⚔️</div>
+
+            <h2 id="lossTitle">TRY AGAIN</h2>
+
+            <p id="lossMessage">
+                Keep going, adventurer.
+            </p>
+
+            <div class="loss-decoration-bottom">
+                THE JOURNEY IS NOT OVER
+            </div>
+
+            <button
+                id="skipLevelAdBtn"
+                class="primary-btn"
+                type="button"
+            >
+                WATCH AD — SKIP LEVEL
+            </button>
+
+            <button
+                id="lossRestartBtn"
+                class="secondary-btn"
+                type="button"
+            >
+                RESTART LEVEL
+            </button>
+
+            <button
+                id="lossHomeBtn"
+                class="secondary-btn"
+                type="button"
+            >
+                HOME
+            </button>
+
+        </div>
+
+    </section>
+
+
+    <!-- =================================
+         WIN SCREEN
+    ================================== -->
+
+    <section id="winScreen" class="screen">
+
+        <div class="win-decoration">
+            ✦ ✧ ♛ ✧ ✦
+        </div>
+
+        <div class="victory-trophy">
+            🏆
+        </div>
+
+        <div class="victory-stars">
+            ✦ ★ ✦ ★ ✦
+        </div>
+
+        <div class="modal-card">
+
+            <div class="victory-crown">
+                ♛
+            </div>
+
+            <h2 id="winTitle">
+                LEVEL COMPLETE!
+            </h2>
+
+            <p id="winReward">
+                Coins earned: 0
+            </p>
+
+            <div class="victory-reward">
+                ✧ REWARD UNLOCKED ✧
+            </div>
+
+            <div class="win-message">
+                THE VALLEY CELEBRATES YOU
+            </div>
+
+            <div
+                id="bossVictoryBanner"
+                class="boss-victory-banner"
+                hidden
+            >
+                ⚔️ BOSS DEFEATED ⚔️
+            </div>
+
+            <button
+                id="nextBtn"
+                class="primary-btn"
+                type="button"
+            >
+                NEXT LEVEL
+            </button>
+
+            <button
+                id="winHomeBtn"
+                class="secondary-btn"
+                type="button"
+            >
+                HOME
+            </button>
+
+        </div>
+
+        <div class="victory-bottom-decoration">
+            NADEEM & SONS ♛
+        </div>
+
+    </section>
+
+
+    <!-- =================================
+         LEVELS SCREEN
+    ================================== -->
+
+    <section id="levelsScreen" class="screen">
+
+        <header class="page-header">
+
+            <h2>LEVELS</h2>
+
+            <button type="button" data-screen="homeScreen">
+                BACK
+            </button>
+
+        </header>
+
+        <div class="page-decoration">
+            ✧ EXPLORE THE VALLEY ✧
+        </div>
+
+        <div id="levelsList" class="item-list"></div>
+
+    </section>
+
+
+    <!-- =================================
+         CHARACTERS SCREEN
+    ================================== -->
+
+    <section id="charactersScreen" class="screen">
+
+        <header class="page-header">
+
+            <h2>CHARACTERS</h2>
+
+            <button type="button" data-screen="homeScreen">
+                BACK
+            </button>
+
+        </header>
+
+        <div class="page-decoration">
+            CHOOSE YOUR ADVENTURER
+        </div>
+
+        <div id="charactersList" class="item-list"></div>
+
+    </section>
+
+
+    <!-- =================================
+         OUTFITS AND SKILLS
+    ================================== -->
+
+    <section id="shopScreen" class="screen">
+
+        <header class="page-header">
+
+            <h2>OUTFITS & SKILLS</h2>
+
+            <button type="button" data-screen="homeScreen">
+                BACK
+            </button>
+
+        </header>
+
+        <div class="coin-display">
+            COINS:
+            <span id="shopCoins">0</span>
+        </div>
+
+        <div class="shop-tabs">
+
+            <div class="shop-section-title">
+                ADVENTURE OUTFITS
+            </div>
+
+            <div id="shopList" class="item-list"></div>
+
+        </div>
+
+        <div class="skills-section">
+
+            <div class="shop-section-title">
+                SPECIAL SKILLS
+            </div>
+
+            <div id="skillsList" class="item-list"></div>
+
+        </div>
+
+    </section>
+
+
+    <!-- =================================
+         COINS SCREEN
+    ================================== -->
+
+    <section id="coinsScreen" class="screen">
+
+        <header class="page-header">
+
+            <h2>COINS</h2>
+
+            <button type="button" data-screen="homeScreen">
+                BACK
+            </button>
+
+        </header>
+
+        <div class="coin-balance">
+            YOUR BALANCE:
+            <span id="coinBalance">0</span>
+        </div>
+
+        <div class="coin-ad-note">
+            Earn coins by watching optional rewarded ads.
+        </div>
+
+        <div class="coin-offers">
+
+            <button
+                class="ad-reward"
+                type="button"
+                data-coins="1000"
+                data-ads="1"
+            >
+                WATCH 1 AD
+                <span>1,000 COINS</span>
+            </button>
+
+            <button
+                class="ad-reward"
+                type="button"
+                data-coins="5000"
+                data-ads="1"
+            >
+                WATCH 1 AD
+                <span>5,000 COINS</span>
+            </button>
+
+            <button
+                class="ad-reward"
+                type="button"
+                data-coins="7000"
+                data-ads="2"
+            >
+                WATCH 2 ADS
+                <span>7,000 COINS</span>
+            </button>
+
+            <button
+                class="ad-reward"
+                type="button"
+                data-coins="10000"
+                data-ads="3"
+            >
+                WATCH 3 ADS
+                <span>10,000 COINS</span>
+            </button>
+
+        </div>
+
+    </section>
+
+
+    <!-- =================================
+         DAILY MISSIONS
+    ================================== -->
+
+    <section id="missionsScreen" class="screen">
+
+        <header class="page-header">
+
+            <h2>DAILY MISSIONS</h2>
+
+            <button type="button" data-screen="homeScreen">
+                BACK
+            </button>
+
+        </header>
+
+        <div class="mission-timer-box">
+
+            <p>MISSIONS RESET IN</p>
+
+            <span id="missionTimer">24:00:00</span>
+
+        </div>
+
+        <div class="mission-choice-note">
+            Complete missions by playing or watching an optional ad.
+        </div>
+
+        <div id="missionsList" class="item-list"></div>
+
+    </section>
+
+</div>
+
+<script src="game.js" defer></script>
+
+</body>
+</html>
