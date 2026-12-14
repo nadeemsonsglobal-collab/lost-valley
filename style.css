@@ -1,0 +1,1734 @@
+/* ==========================================
+   LOST VALLEY — THE ADVENTURE
+   NADEEM & SONS
+   PREMIUM MOBILE DESIGN
+   STYLE.CSS — PART 1/3
+========================================== */
+
+* {
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+}
+
+:root {
+    --bg: #21170f;
+    --bg-light: #302116;
+    --panel: #38291b;
+    --panel-light: #493622;
+    --gold: #c9a85f;
+    --gold-light: #e2c987;
+    --cream: #fff8e9;
+    --ivory: #f5ead5;
+    --text: #fff8e9;
+    --muted: #c6b89e;
+    --line: rgba(201,168,95,.42);
+    --green: #78966b;
+    --red: #b85c4e;
+}
+
+html,
+body {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    min-height: 100%;
+    height: 100%;
+    overflow: hidden;
+    background: var(--bg);
+    color: var(--text);
+    font-family: Georgia, "Times New Roman", serif;
+    overscroll-behavior: none;
+}
+
+body {
+    position: relative;
+    user-select: none;
+    -webkit-user-select: none;
+}
+
+button {
+    font: inherit;
+    border: none;
+    outline: none;
+    cursor: pointer;
+    touch-action: manipulation;
+}
+
+button:active {
+    transform: scale(.97);
+}
+
+/* ==========================================
+   SCREEN SYSTEM
+========================================== */
+
+.screen {
+    display: none;
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+    overflow-x: hidden;
+    overflow-y: auto;
+    overscroll-behavior-y: contain;
+    -webkit-overflow-scrolling: touch;
+    padding: 22px 18px 35px;
+    position: relative;
+    background:
+        radial-gradient(
+            ellipse at top,
+            #493522 0%,
+            #302116 48%,
+            #21170f 100%
+        );
+    color: var(--text);
+}
+
+.screen.active {
+    display: flex;
+    flex-direction: column;
+}
+
+/* ==========================================
+   ENTRY SCREEN
+========================================== */
+
+#entryScreen {
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 25px 18px;
+    gap: 0;
+    overflow-y: auto;
+    background:
+        radial-gradient(
+            ellipse at center,
+            #493522 0%,
+            #24190f 62%,
+            #171009 100%
+        );
+    color: var(--cream);
+}
+
+#entryScreen .brand-name {
+    margin-top: 35px;
+    margin-bottom: 15px;
+    color: var(--gold-light);
+    font-size: clamp(25px, 6vw, 38px);
+    font-weight: bold;
+    letter-spacing: 5px;
+    text-transform: uppercase;
+    text-shadow: 0 3px 15px rgba(185,156,91,.25);
+}
+
+#entryScreen .game-logo {
+    font-size: clamp(52px, 12vw, 82px);
+    font-weight: 900;
+    line-height: 1;
+    letter-spacing: 3px;
+    color: #fffaf0;
+    text-shadow: 0 5px 25px rgba(0,0,0,.55);
+}
+
+#entryScreen .game-subtitle {
+    margin-top: 24px;
+    font-size: clamp(25px, 7vw, 42px);
+    font-weight: bold;
+    letter-spacing: 3px;
+    line-height: 1.2;
+    color: #f4e9d4;
+}
+
+#enterBtn {
+    width: min(94%, 520px);
+    min-height: 100px;
+    margin-top: 45px;
+    padding: 20px 12px;
+    border: 2px solid var(--gold-light);
+    border-radius: 13px;
+    background: linear-gradient(
+        135deg,
+        #e2ca91,
+        #c6a65e
+    );
+    color: #24190f;
+    font-size: clamp(25px, 6vw, 36px);
+    font-weight: 900;
+    letter-spacing: 3px;
+    box-shadow: 0 10px 35px rgba(0,0,0,.4);
+    transition: .2s ease;
+}
+
+#enterBtn:active {
+    background: #ead49e;
+}
+
+#entryScreen p {
+    max-width: 550px;
+    font-size: clamp(20px, 5vw, 29px);
+    line-height: 1.4;
+    color: #fffaf0;
+}
+
+/* ==========================================
+   HOME SCREEN
+========================================== */
+
+#homeScreen {
+    align-items: center;
+    justify-content: flex-start;
+    text-align: center;
+    padding-top: 30px;
+    padding-bottom: 45px;
+    background:
+        radial-gradient(
+            ellipse at top,
+            #493522 0%,
+            #302116 48%,
+            #21170f 100%
+        );
+}
+
+.home-brand {
+    margin-bottom: 10px;
+    color: var(--gold-light);
+    font-size: clamp(17px, 4vw, 23px);
+    font-weight: bold;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+}
+
+.home-logo {
+    margin: 8px 0 10px;
+    color: var(--cream);
+    font-size: clamp(42px, 10vw, 68px);
+    line-height: .98;
+    font-weight: bold;
+    letter-spacing: 3px;
+    text-shadow: 0 5px 20px rgba(0,0,0,.35);
+}
+
+.home-subtitle {
+    color: var(--gold-light);
+    font-size: 15px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+}
+
+/* ==========================================
+   HOME PROGRESS CARD
+========================================== */
+
+.progress-card {
+    width: min(100%, 470px);
+    margin: 28px auto 18px;
+    padding: 19px;
+    border: 1px solid var(--line);
+    border-radius: 13px;
+    background: linear-gradient(
+        145deg,
+        #493622,
+        #302116
+    );
+    color: var(--cream);
+    text-align: left;
+    box-shadow: 0 8px 24px rgba(0,0,0,.2);
+}
+
+.progress-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    color: var(--gold-light);
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.progress-track {
+    width: 100%;
+    height: 11px;
+    margin-top: 13px;
+    overflow: hidden;
+    border-radius: 20px;
+    background: #21170f;
+    border: 1px solid rgba(201,168,95,.2);
+}
+
+#progressFill {
+    width: 0%;
+    height: 100%;
+    border-radius: inherit;
+    background: linear-gradient(
+        90deg,
+        #a98742,
+        #f0d38b
+    );
+    transition: width .35s ease;
+}
+
+#currentLevelLabel {
+    margin-top: 11px;
+    color: var(--muted);
+    font-size: 13px;
+}
+
+/* ==========================================
+   HOME START BUTTON
+========================================== */
+
+#startBtn {
+    width: min(100%, 470px);
+    min-height: 65px;
+    padding: 17px;
+    border: 1px solid var(--gold-light);
+    border-radius: 9px;
+    background: linear-gradient(
+        135deg,
+        #e0c27c,
+        #b8954d
+    );
+    color: #24190f;
+    font-size: 19px;
+    font-weight: 900;
+    letter-spacing: 3px;
+    box-shadow: 0 7px 22px rgba(0,0,0,.3);
+}
+
+#startBtn:active {
+    background: #f0d99d;
+}
+
+/* ==========================================
+   HOME MENU
+========================================== */
+
+.home-menu {
+    width: min(100%, 470px);
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    margin-top: 22px;
+}
+
+.menu-btn {
+    min-height: 72px;
+    padding: 13px 8px;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    background: linear-gradient(
+        145deg,
+        #493622,
+        #302116
+    );
+    color: var(--cream);
+    font-size: 14px;
+    font-weight: bold;
+    letter-spacing: .6px;
+    box-shadow: 0 5px 15px rgba(0,0,0,.16);
+    transition: .2s ease;
+}
+
+.menu-btn:hover {
+    border-color: var(--gold-light);
+    background: #57432b;
+}
+
+#completedLabel {
+    margin-top: 17px;
+    color: var(--gold-light);
+    font-size: 13px;
+    letter-spacing: 1px;
+}
+
+/* ==========================================
+   PART 1 COMPLETE
+   NEXT: PAGE HEADERS + MENUS + CARDS
+========================================== */
+/* ==========================================
+   LOST VALLEY — THE ADVENTURE
+   NADEEM & SONS
+   STYLE.CSS — PART 2/3
+   MENUS + CARDS + SCROLLING
+========================================== */
+
+/* ==========================================
+   COMMON PAGE HEADERS
+========================================== */
+
+.page-header {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 22px;
+    padding: 13px 14px;
+    border: 1px solid var(--line);
+    border-radius: 11px;
+    background: linear-gradient(
+        145deg,
+        #493622,
+        #302116
+    );
+    box-shadow: 0 5px 15px rgba(0,0,0,.2);
+}
+
+.page-title {
+    margin: 0;
+    color: var(--gold-light);
+    font-size: clamp(21px, 5vw, 29px);
+    letter-spacing: 1px;
+}
+
+.back-btn {
+    flex-shrink: 0;
+    padding: 11px 15px;
+    border: 1px solid var(--gold);
+    border-radius: 7px;
+    background: #21170f;
+    color: var(--gold-light);
+    font-size: 13px;
+    font-weight: bold;
+}
+
+/* ==========================================
+   LIST CONTAINERS
+========================================== */
+
+#levelsList,
+#charactersList,
+#shopList,
+#skillsList,
+#missionsList {
+    width: 100%;
+    max-width: 650px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 13px;
+    align-content: start;
+    padding-bottom: 25px;
+}
+
+/* ==========================================
+   LEVEL CARDS
+========================================== */
+
+.level-card {
+    min-width: 0;
+    min-height: 145px;
+    padding: 15px;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: linear-gradient(
+        145deg,
+        #493622,
+        #302116
+    );
+    color: var(--cream);
+    text-align: left;
+    box-shadow: 0 6px 16px rgba(0,0,0,.19);
+    transition: .2s ease;
+}
+
+.level-card h3 {
+    margin: 0 0 10px;
+    color: var(--gold-light);
+    font-size: 15px;
+    line-height: 1.3;
+}
+
+.level-card p {
+    margin: 5px 0;
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.4;
+}
+
+.level-card button {
+    width: 100%;
+    min-height: 39px;
+    margin-top: 13px;
+    padding: 9px 5px;
+    border: 1px solid var(--gold);
+    border-radius: 6px;
+    background: linear-gradient(
+        135deg,
+        #d9bd7b,
+        #b8954d
+    );
+    color: #21170f;
+    font-size: 11px;
+    font-weight: 900;
+    letter-spacing: .5px;
+}
+
+.level-card.locked {
+    opacity: .55;
+    filter: grayscale(.5);
+}
+
+.level-card.unlocked {
+    border-color: var(--gold);
+}
+
+/* ==========================================
+   CHARACTER + OUTFIT + SKILL CARDS
+========================================== */
+
+.character-card,
+.outfit-card,
+.skill-card {
+    min-width: 0;
+    padding: 16px 12px;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: linear-gradient(
+        145deg,
+        #493622,
+        #302116
+    );
+    color: var(--cream);
+    text-align: center;
+    box-shadow: 0 6px 16px rgba(0,0,0,.18);
+}
+
+.character-card h3,
+.outfit-card h3,
+.skill-card h3 {
+    margin: 10px 0;
+    color: var(--gold-light);
+    font-size: 14px;
+    line-height: 1.35;
+}
+
+.character-card p,
+.outfit-card p,
+.skill-card p {
+    margin: 7px 0;
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+.character-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 65px;
+    font-size: 43px;
+}
+
+.character-card button,
+.outfit-card button,
+.skill-card button {
+    width: 100%;
+    min-height: 40px;
+    margin-top: 12px;
+    padding: 10px 6px;
+    border: 1px solid var(--gold);
+    border-radius: 7px;
+    background: linear-gradient(
+        135deg,
+        #d9bd7b,
+        #b8954d
+    );
+    color: #21170f;
+    font-size: 11px;
+    font-weight: 900;
+    letter-spacing: .4px;
+}
+
+.character-card.selected,
+.outfit-card.selected,
+.skill-card.selected {
+    border: 2px solid var(--gold-light);
+    box-shadow: 0 0 15px rgba(201,168,95,.16);
+}
+
+/* ==========================================
+   SHOP COIN BALANCE
+========================================== */
+
+#shopCoins,
+#coinBalance {
+    width: min(100%, 470px);
+    margin: 0 auto 20px;
+    padding: 16px;
+    border: 1px solid var(--gold);
+    border-radius: 10px;
+    background: linear-gradient(
+        135deg,
+        #493622,
+        #302116
+    );
+    color: var(--gold-light);
+    text-align: center;
+    font-size: 17px;
+    font-weight: bold;
+    box-shadow: 0 5px 15px rgba(0,0,0,.2);
+}
+
+/* ==========================================
+   SHOP SECTION TITLES
+========================================== */
+
+.shop-section-title {
+    width: 100%;
+    max-width: 650px;
+    margin: 22px auto 13px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--line);
+    color: var(--gold-light);
+    font-size: 19px;
+    letter-spacing: 1px;
+}
+
+/* ==========================================
+   DAILY MISSIONS
+========================================== */
+
+#missionTimer {
+    width: min(100%, 650px);
+    margin: 0 auto 18px;
+    padding: 13px;
+    border: 1px solid var(--gold);
+    border-radius: 9px;
+    background: #21170f;
+    color: var(--gold-light);
+    text-align: center;
+    font-size: 13px;
+    font-weight: bold;
+    letter-spacing: .6px;
+}
+
+.mission-card {
+    min-width: 0;
+    padding: 15px 12px;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: linear-gradient(
+        145deg,
+        #493622,
+        #302116
+    );
+    color: var(--cream);
+    box-shadow: 0 6px 16px rgba(0,0,0,.18);
+}
+
+.mission-card h3 {
+    margin: 0 0 9px;
+    color: var(--gold-light);
+    font-size: 14px;
+    line-height: 1.35;
+}
+
+.mission-card p {
+    margin: 7px 0;
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.45;
+}
+
+.mission-card button {
+    width: 100%;
+    min-height: 39px;
+    margin-top: 11px;
+    padding: 10px 5px;
+    border: 1px solid var(--gold);
+    border-radius: 6px;
+    background: linear-gradient(
+        135deg,
+        #d9bd7b,
+        #b8954d
+    );
+    color: #21170f;
+    font-size: 11px;
+    font-weight: 900;
+}
+
+.mission-card button:disabled {
+    background: #65543a;
+    color: #e4d7bd;
+    opacity: .7;
+}
+
+/* ==========================================
+   COIN REWARD OPTIONS
+========================================== */
+
+.ad-reward {
+    width: min(100%, 470px);
+    min-height: 72px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin: 11px auto;
+    padding: 16px;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    background: linear-gradient(
+        145deg,
+        #493622,
+        #302116
+    );
+    color: var(--cream);
+    text-align: left;
+    box-shadow: 0 5px 14px rgba(0,0,0,.17);
+}
+
+.ad-reward strong {
+    color: var(--gold-light);
+    font-size: 16px;
+}
+
+.ad-reward span {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.ad-reward::after {
+    content: "WATCH";
+    flex-shrink: 0;
+    padding: 10px 12px;
+    border: 1px solid var(--gold);
+    border-radius: 6px;
+    background: var(--gold);
+    color: #21170f;
+    font-size: 10px;
+    font-weight: 900;
+}
+
+/* ==========================================
+   GENERAL BUTTON STATES
+========================================== */
+
+button:disabled {
+    opacity: .5;
+    cursor: not-allowed;
+    transform: none;
+}
+
+.locked {
+    filter: grayscale(.55);
+    opacity: .6;
+}
+
+.unlocked {
+    border-color: var(--gold-light);
+}
+
+/* ==========================================
+   SCROLLBAR
+========================================== */
+
+.screen::-webkit-scrollbar,
+.modal-card::-webkit-scrollbar {
+    width: 5px;
+}
+
+.screen::-webkit-scrollbar-thumb,
+.modal-card::-webkit-scrollbar-thumb {
+    border-radius: 10px;
+    background: var(--gold);
+}
+
+/* ==========================================
+   RESPONSIVE MENU CARDS
+========================================== */
+
+@media (max-width: 420px) {
+
+    .screen {
+        padding-left: 13px;
+        padding-right: 13px;
+    }
+
+    #levelsList,
+    #charactersList,
+    #shopList,
+    #skillsList,
+    #missionsList {
+        gap: 9px;
+    }
+
+    .level-card,
+    .character-card,
+    .outfit-card,
+    .skill-card,
+    .mission-card {
+        padding: 11px 9px;
+    }
+
+    .level-card h3,
+    .character-card h3,
+    .outfit-card h3,
+    .skill-card h3,
+    .mission-card h3 {
+        font-size: 12px;
+    }
+
+    .page-title {
+        font-size: 21px;
+    }
+
+    .menu-btn {
+        min-height: 66px;
+        font-size: 12px;
+    }
+}
+
+/* ==========================================
+   PART 2 COMPLETE
+   NEXT: GAMEPLAY + CANVAS + CONTROLS
+========================================== */
+/* ==========================================
+   LOST VALLEY — THE ADVENTURE
+   NADEEM & SONS
+   STYLE.CSS — PART 3/3
+   GAME SCREEN + CONTROLS + MODALS
+========================================== */
+
+/* ==========================================
+   GAME SCREEN LAYOUT
+========================================== */
+
+#gameScreen {
+    display: none;
+    flex-direction: column;
+    width: 100%;
+    height: 100%;
+    height: 100dvh;
+    min-height: 0;
+    padding: 0;
+    gap: 0;
+    overflow: hidden;
+    background: #171009;
+}
+
+#gameScreen.active {
+    display: flex;
+}
+
+/* ==========================================
+   GAME TOP BAR
+========================================== */
+
+.game-topbar {
+    width: 100%;
+    min-height: 58px;
+    flex: 0 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 9px 14px;
+    background: linear-gradient(
+        135deg,
+        #382719,
+        #21170f
+    );
+    border-bottom: 1px solid var(--line);
+    color: var(--cream);
+}
+
+.game-topbar h2,
+#levelTitle {
+    margin: 0;
+    color: var(--gold-light);
+    font-size: clamp(15px, 3.8vw, 21px);
+    font-weight: 900;
+    letter-spacing: 1px;
+}
+
+#levelCounter {
+    color: var(--muted);
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+#pauseBtn {
+    min-width: 42px;
+    min-height: 40px;
+    padding: 7px 12px;
+    border: 1px solid var(--gold);
+    border-radius: 10px;
+    background: #493622;
+    color: var(--gold-light);
+    font-size: 17px;
+    font-weight: 900;
+    cursor: pointer;
+}
+
+/* ==========================================
+   GAME STATS BAR
+========================================== */
+
+.game-stats {
+    width: 100%;
+    min-height: 48px;
+    flex: 0 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    gap: 8px;
+    padding: 7px 10px;
+    background: #2a1d13;
+    border-bottom: 1px solid rgba(201,168,95,.25);
+}
+
+.game-stats > div,
+.game-stats span {
+    color: var(--cream);
+    font-size: 13px;
+    font-weight: 800;
+    white-space: nowrap;
+}
+
+#hearts {
+    color: #e56b60;
+    letter-spacing: 2px;
+}
+
+#gameCoinCount {
+    color: var(--gold-light);
+}
+
+#gameTimeLabel {
+    color: var(--muted);
+}
+
+/* ==========================================
+   GAME CANVAS AREA
+========================================== */
+
+#gameCanvas {
+    display: block;
+    width: 100%;
+    height: 0;
+    flex: 1 1 0;
+    min-height: 0;
+    max-height: 100%;
+    object-fit: contain;
+    background: #91ae7e;
+    touch-action: none;
+    user-select: none;
+    -webkit-user-select: none;
+}
+
+/* ==========================================
+   GAME CONTROL AREA
+========================================== */
+
+.game-controls {
+    width: 100%;
+    min-height: 88px;
+    flex: 0 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    padding: 10px 18px 14px;
+    background: linear-gradient(
+        180deg,
+        #2d2015,
+        #171009
+    );
+    border-top: 1px solid var(--line);
+    touch-action: none;
+    user-select: none;
+    -webkit-user-select: none;
+}
+
+.control-left {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.control-right {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+}
+
+.game-control-btn {
+    width: 58px;
+    height: 58px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 2px solid var(--gold);
+    border-radius: 17px;
+    background: linear-gradient(
+        145deg,
+        #59432b,
+        #302115
+    );
+    color: var(--cream);
+    font-size: 25px;
+    font-weight: 900;
+    box-shadow:
+        0 4px 0 #171009,
+        inset 0 1px 0 rgba(255,255,255,.12);
+    cursor: pointer;
+    touch-action: none;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.game-control-btn:active {
+    transform: translateY(3px);
+    box-shadow:
+        0 1px 0 #171009,
+        inset 0 2px 5px rgba(0,0,0,.25);
+    background: #70552f;
+}
+
+#jumpBtn {
+    width: 76px;
+    height: 64px;
+    border-radius: 20px;
+    border: 2px solid var(--gold-light);
+    background: linear-gradient(
+        145deg,
+        #c9a85f,
+        #896b37
+    );
+    color: #21170f;
+    font-size: 15px;
+    font-weight: 1000;
+    letter-spacing: 1px;
+    box-shadow:
+        0 5px 0 #493622,
+        inset 0 1px 0 rgba(255,255,255,.35);
+}
+
+#jumpBtn:active {
+    transform: translateY(3px);
+    box-shadow: 0 2px 0 #493622;
+}
+
+/* ==========================================
+   MODAL SCREENS
+========================================== */
+
+#pauseScreen,
+#winScreen,
+#lossScreen {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    overflow-y: auto;
+    background: rgba(10, 7, 4, .84);
+    backdrop-filter: blur(7px);
+    -webkit-backdrop-filter: blur(7px);
+}
+
+#pauseScreen.active,
+#winScreen.active,
+#lossScreen.active {
+    display: flex;
+}
+
+.modal-card {
+    width: min(100%, 390px);
+    padding: 27px 21px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+    text-align: center;
+    border: 1px solid var(--gold);
+    border-radius: 22px;
+    background: linear-gradient(
+        145deg,
+        #493622,
+        #21170f
+    );
+    box-shadow: 0 15px 50px rgba(0,0,0,.5);
+}
+
+.modal-card h2 {
+    margin: 0;
+    color: var(--gold-light);
+    font-size: clamp(24px, 6vw, 32px);
+    font-weight: 1000;
+    letter-spacing: 1px;
+}
+
+.modal-card p {
+    margin: 0;
+    color: var(--cream);
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.modal-card button {
+    width: 100%;
+    min-height: 47px;
+    padding: 11px 15px;
+    border: 1px solid var(--gold);
+    border-radius: 12px;
+    background: #59432b;
+    color: var(--cream);
+    font-size: 14px;
+    font-weight: 900;
+    letter-spacing: .5px;
+    cursor: pointer;
+}
+
+.modal-card button:active {
+    transform: scale(.98);
+}
+
+.modal-card button.primary,
+#resumeBtn,
+#nextBtn {
+    background: linear-gradient(
+        135deg,
+        #e2c987,
+        #b18a45
+    );
+    color: #21170f;
+    border-color: var(--gold-light);
+}
+
+/* ==========================================
+   PAUSE SCREEN
+========================================== */
+
+#pauseScreen .modal-card {
+    max-width: 350px;
+}
+
+#resumeBtn {
+    font-size: 15px;
+}
+
+/* ==========================================
+   WIN SCREEN
+========================================== */
+
+#winScreen .modal-card {
+    border-color: var(--gold-light);
+    background:
+        radial-gradient(
+            circle at top,
+            #59452b,
+            #21170f 75%
+        );
+}
+
+.win-decoration {
+    color: var(--gold-light);
+    font-size: 48px;
+    line-height: 1;
+    text-shadow: 0 0 20px rgba(226,201,135,.4);
+}
+
+#winTitle {
+    color: var(--gold-light);
+    font-size: clamp(27px, 7vw, 36px);
+}
+
+#winReward {
+    color: var(--gold-light);
+    font-size: 21px;
+    font-weight: 1000;
+}
+
+.win-message {
+    color: var(--cream);
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+/* ==========================================
+   LOSS SCREEN
+========================================== */
+
+#lossScreen .modal-card {
+    border-color: #a85b4c;
+}
+
+#lossScreen .modal-card h2 {
+    color: #e58a78;
+}
+
+#skipLevelAdBtn {
+    background: linear-gradient(
+        135deg,
+        #c9a85f,
+        #8e6b36
+    );
+    color: #21170f;
+    border-color: var(--gold-light);
+}
+
+/* ==========================================
+   BUTTON DISABLED STATE
+========================================== */
+
+button:disabled {
+    opacity: .45;
+    cursor: not-allowed;
+    filter: grayscale(.5);
+    transform: none !important;
+}
+
+/* ==========================================
+   RESPONSIVE — SMALL PHONES
+========================================== */
+
+@media (max-width: 600px) {
+
+    .game-topbar {
+        min-height: 52px;
+        padding: 7px 10px;
+    }
+
+    .game-stats {
+        min-height: 42px;
+        padding: 6px 7px;
+        gap: 5px;
+    }
+
+    .game-stats > div,
+    .game-stats span {
+        font-size: 11px;
+    }
+
+    .game-controls {
+        min-height: 82px;
+        padding: 8px 13px 12px;
+        gap: 8px;
+    }
+
+    .control-left {
+        gap: 9px;
+    }
+
+    .game-control-btn {
+        width: 53px;
+        height: 53px;
+        border-radius: 15px;
+        font-size: 22px;
+    }
+
+    #jumpBtn {
+        width: 69px;
+        height: 59px;
+        font-size: 13px;
+    }
+
+    .modal-card {
+        padding: 23px 17px;
+        gap: 13px;
+    }
+}
+
+/* ==========================================
+   RESPONSIVE — SHORT PHONE HEIGHT
+========================================== */
+
+@media (max-height: 500px) {
+
+    .game-topbar {
+        min-height: 42px;
+        padding: 4px 10px;
+    }
+
+    .game-stats {
+        min-height: 34px;
+        padding: 3px 7px;
+    }
+
+    .game-controls {
+        min-height: 65px;
+        padding: 5px 12px;
+    }
+
+    .game-control-btn {
+        width: 45px;
+        height: 45px;
+    }
+
+    #jumpBtn {
+        width: 60px;
+        height: 48px;
+    }
+}
+
+/* ==========================================
+   TOUCH + SELECTION FIX
+========================================== */
+
+button,
+.game-control-btn,
+#gameCanvas {
+    -webkit-tap-highlight-color: transparent;
+}
+
+.game-controls,
+.game-control-btn {
+    user-select: none;
+    -webkit-user-select: none;
+}
+
+/* ==========================================
+   END OF STYLE.CSS — PART 3/3
+   NADEEM & SONS
+========================================== */
+
+/* ==========================================
+   COINS SCREEN — OVERLAP FIX
+   NADEEM & SONS
+========================================== */
+
+/* Balance section ko vertical arrange karo */
+.shop-balance {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    gap: 14px;
+    padding: 20px 18px;
+    margin: 18px 0 24px;
+    box-sizing: border-box;
+    overflow: visible;
+}
+
+/* Balance heading */
+.shop-balance h2,
+.shop-balance h3,
+.shop-balance p {
+    max-width: 100%;
+    margin: 0;
+    color: #fff8e9;
+    overflow-wrap: break-word;
+}
+
+/* Coin balance number */
+#coinBalance,
+#shopCoins {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    max-width: 100%;
+    min-width: 0;
+    padding: 12px 20px;
+    margin: 0;
+    border: 1px solid #c9a85f;
+    border-radius: 14px;
+    background: #493622;
+    color: #e2c987;
+    font-size: clamp(25px, 6vw, 36px);
+    font-weight: 900;
+    box-sizing: border-box;
+}
+
+/* Coins page explanatory text */
+.shop-balance + p,
+.shop-balance + div {
+    max-width: 100%;
+    overflow-wrap: break-word;
+}
+
+/* Back button */
+.page-header button,
+.screen-header button {
+    min-height: 46px;
+    padding: 9px 17px;
+    border: 1px solid #c9a85f;
+    border-radius: 10px;
+    background: linear-gradient(
+        135deg,
+        #c9a85f,
+        #a98545
+    );
+    color: #21170f;
+    font-size: 15px;
+    font-weight: 900;
+}
+
+/* Ad reward cards */
+.ad-reward {
+    width: 100%;
+    box-sizing: border-box;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(75px, .7fr) auto;
+    align-items: center;
+    gap: 12px;
+    overflow: visible;
+}
+
+.ad-reward > * {
+    min-width: 0;
+    overflow-wrap: break-word;
+}
+
+@media (max-width: 400px) {
+    .ad-reward {
+        grid-template-columns: minmax(0, 1fr) auto;
+    }
+
+    .ad-reward button {
+        grid-column: 1 / -1;
+        width: 100%;
+    }
+}
+
+/* ==========================================
+   UNIVERSAL PAGE HEADER + BACK BUTTON FIX
+   NADEEM & SONS
+========================================== */
+
+/* Header box */
+.page-header,
+.screen-header {
+    width: 100%;
+    min-height: 145px;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 14px;
+    padding: 25px 20px;
+    margin: 0 0 28px;
+    box-sizing: border-box;
+    border: 1px solid rgba(201,168,95,.55);
+    border-radius: 22px;
+    background: linear-gradient(
+        135deg,
+        #3c2a1b,
+        #2a1c12
+    );
+}
+
+/* Page title */
+.page-header h1,
+.page-header h2,
+.screen-header h1,
+.screen-header h2 {
+    min-width: 0;
+    max-width: 100%;
+    margin: 0;
+    color: #fff8e9;
+    font-size: clamp(25px, 6vw, 38px);
+    line-height: 1.2;
+    font-weight: 900;
+    overflow-wrap: anywhere;
+    word-break: normal;
+}
+
+/* Back button */
+.page-header button,
+.screen-header button {
+    width: 125px;
+    min-width: 105px;
+    min-height: 58px;
+    padding: 10px 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    border: 1px solid #e2c987;
+    border-radius: 15px;
+    background: linear-gradient(
+        135deg,
+        #e0c276,
+        #b18b47
+    );
+    color: #21170f;
+    font-size: 19px;
+    font-weight: 900;
+    letter-spacing: .5px;
+    box-shadow: 0 4px 12px rgba(0,0,0,.2);
+    cursor: pointer;
+}
+
+.page-header button:active,
+.screen-header button:active {
+    transform: scale(.96);
+}
+
+/* Small mobile screens */
+@media (max-width: 420px) {
+
+    .page-header,
+    .screen-header {
+        min-height: 125px;
+        grid-template-columns: minmax(0, 1fr) auto;
+        gap: 9px;
+        padding: 20px 14px;
+        margin-bottom: 24px;
+    }
+
+    .page-header h1,
+    .page-header h2,
+    .screen-header h1,
+    .screen-header h2 {
+        font-size: clamp(23px, 6vw, 30px);
+        line-height: 1.25;
+    }
+
+    .page-header button,
+    .screen-header button {
+        width: 105px;
+        min-width: 105px;
+        min-height: 54px;
+        padding: 8px;
+        font-size: 17px;
+    }
+}
+
+/* ==========================================
+   ALL SCREENS — MOBILE SCROLL FIX
+   NADEEM & SONS
+========================================== */
+
+/* Main page scrolling */
+.screen {
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+    max-height: 100%;
+    overflow-x: hidden;
+    overflow-y: auto !important;
+
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior-y: contain;
+
+    padding-bottom: calc(
+        45px + env(safe-area-inset-bottom)
+    ) !important;
+
+    scrollbar-width: thin;
+}
+
+/* Active pages */
+.screen.active {
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    overflow-x: hidden;
+    overflow-y: auto !important;
+}
+
+/* Home screen */
+#homeScreen {
+    height: 100%;
+    min-height: 0;
+    overflow-y: auto !important;
+    align-items: stretch;
+}
+
+/* Keep home content visible */
+#homeScreen > * {
+    flex-shrink: 0;
+}
+
+/* Other menu pages */
+#charactersScreen,
+#outfitsScreen,
+#levelsScreen,
+#coinsScreen,
+#missionsScreen {
+    min-height: 0;
+    overflow-y: auto !important;
+    -webkit-overflow-scrolling: touch;
+}
+
+/* Keep menu content from getting cut */
+.menu-list,
+#charactersList,
+#levelsList,
+#shopList,
+#skillsList,
+#missionsList {
+    flex-shrink: 0;
+    padding-bottom: 25px;
+}
+
+/* Browser page background */
+html,
+body {
+    height: 100%;
+    overflow: hidden;
+}
+
+/* Game screen must stay fixed */
+#gameScreen {
+    overflow: hidden !important;
+}
+
+/* Smooth scrolling */
+.screen {
+    scroll-behavior: smooth;
+}
+
+/* ==========================================
+   END — MOBILE SCROLL FIX
+========================================== */
+
+/* ==========================================
+   FINAL MOBILE PAGE SCROLL FIX
+   LOST VALLEY — NADEEM & SONS
+========================================== */
+
+html,
+body {
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+    margin: 0;
+    overflow: hidden;
+}
+
+#app {
+    width: 100%;
+    height: 100vh;
+    height: 100dvh;
+    min-height: 0;
+    overflow: hidden;
+    position: relative;
+}
+
+/* All normal pages */
+#app > .screen {
+    display: none;
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+    max-height: 100%;
+    box-sizing: border-box;
+    overflow-x: hidden;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior-y: contain;
+    scrollbar-width: thin;
+}
+
+/* Active page */
+#app > .screen.active {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    min-height: 0;
+    overflow-x: hidden;
+    overflow-y: auto;
+}
+
+/* Home page: keep every section in scrollable content */
+#homeScreen {
+    flex: 1 1 auto;
+    align-items: stretch;
+    justify-content: flex-start;
+    padding-bottom: 45px !important;
+}
+
+#homeScreen > * {
+    flex-shrink: 0;
+}
+
+/* Page headers and content must not shrink */
+#levelsScreen,
+#charactersScreen,
+#shopScreen,
+#coinsScreen,
+#missionsScreen {
+    justify-content: flex-start;
+    padding-bottom: 45px !important;
+}
+
+#levelsScreen > *,
+#charactersScreen > *,
+#shopScreen > *,
+#coinsScreen > *,
+#missionsScreen > * {
+    flex-shrink: 0;
+}
+
+/* Lists should grow according to their content */
+#levelsList,
+#charactersList,
+#shopList,
+#skillsList,
+#missionsList,
+.item-list {
+    width: 100%;
+    height: auto;
+    min-height: max-content;
+    flex: 0 0 auto;
+    overflow: visible;
+}
+
+/* Shop sections */
+.shop-tabs,
+.skills-section {
+    width: 100%;
+    flex: 0 0 auto;
+}
+
+/* Keep game screen separate from menu scrolling */
+#gameScreen {
+    height: 100%;
+    min-height: 0;
+    overflow: hidden !important;
+    flex-direction: column;
+}
+
+#gameScreen.active {
+    display: flex;
+    overflow: hidden !important;
+}
+
+/* Entry screen */
+#entryScreen {
+    justify-content: center;
+    overflow-y: auto;
+    padding-bottom: 35px;
+}
+
+#entryScreen > * {
+    flex-shrink: 0;
+}
+
+/* Small phone support */
+@media (max-width: 600px) {
+    #homeScreen,
+    #levelsScreen,
+    #charactersScreen,
+    #shopScreen,
+    #coinsScreen,
+    #missionsScreen {
+        padding-bottom: 55px !important;
+    }
+}
+
+/* ==========================================
+   END FINAL SCROLL FIX
+========================================== */
+
+/* =================================
+   LOST VALLEY — ENTRY APP LOGO
+   NADEEM & SONS
+================================= */
+
+.entry-app-logo {
+    display: block;
+    width: clamp(150px, 48vw, 220px);
+    height: auto;
+    aspect-ratio: 1 / 1;
+    object-fit: contain;
+    margin: 15px auto 22px;
+    border-radius: 22px;
+    filter: drop-shadow(0 8px 20px rgba(0,0,0,.45));
+}
